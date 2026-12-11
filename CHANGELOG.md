@@ -1,0 +1,207 @@
+# Changelog
+
+What changed in each Silkbound release, newest first. Silkbound continues
+[Silksong Together](https://github.com/Ceplargo/SilksongTogether) 0.3.23.
+
+## 0.3.37
+
+- **Rebind has no time limit any more.** A downed player stays in their cocoon until a friend frees them, or until they
+  hold Jump to let go (the cocoon says so). Hosts can still set a limit (Rebind Window); a saved 12 seconds, the old
+  default, becomes no limit.
+- **A boss beaten while you were away stays beaten.** A player who respawned at a bench during a fight and walked back
+  after their friend won (the Bell Beast, whose win counts only after its memory) found the boss there and fought it
+  again; the room now loads as won.
+- **A new game in a slot you played co-op in before starts fresh for everyone.** The old game's co-op data was kept
+  when it was short, so a friend who joined from the waiting room continued their old character there and missed the
+  opening the host saw.
+- **A moss berry knocked down in co-op is one berry.** It dropped in both games and both players could take it.
+- **No more walking past a waiting boss.** While a fight waits for everyone to arrive, its arena's other exits stay
+  shut for the players already in (the way back stays open), so nobody can slip past the Moss Mother or any other
+  boss and skip the fight.
+
+## 0.3.36
+
+- **Invite codes work behind VPNs and mobile or apartment internet.** Joining could be refused when a player's
+  connection hid their real address (a VPN, carrier-grade NAT); the matchmaking server now connects you through the
+  address your game actually comes from.
+- **A friend who arrives late no longer misses a boss start or gets locked out of a wave arena** (thanks
+  Jacobious52).
+- **19 more things in the world stay the same for everyone:** shortcut walls and gates, grave markers, caravans and
+  Arborium's cocoons opened or broken by one player are opened or broken for all.
+- **The Scrollkeeper's Lightbearer is the same enemy for both players.** Each game used to make its own, so a
+  friend fought a light the host never saw.
+- **Clover's lilypad traps are in the same place for everyone and snap in every game.** Each game picked its own
+  layout, so the trap lilypad sat somewhere else for each player, and a trap that bit one player only showed in their
+  own game.
+- **Black-threaded enemies warn everyone before they attack.** In Act 3 they fade to black before their void attack;
+  only the host saw it, so a friend got hit with no warning.
+- Enemies look the same on both screens when hit or killed: the right hit sparks and death effects (the Coral
+  enemies change theirs mid-fight), no extra corpse where the host's game left none, and sprite colours, stopped
+  animations and particles as the host's game shows them.
+- **Enemies' moving parts move the same for everyone:** barnacle tendrils, swaying cocoons and parts that turn or
+  flip now match the host's game, and enemies drawn by a separate sprite (Clover's large dragonflies) play the same
+  animation, turning and flying instead of hovering in one pose.
+- **The Clover Dancers and the Cogwork Dancers dance the same routine for everyone.** Each game picked their next
+  moves on its own, so a friend saw the dancers dive while their own game fired no blades, or blades came out of
+  nowhere. The host's game now picks and every game follows, and the fight goes on the same way if the host leaves.
+- **The Wisp Pyre Effigy's brazier arms and the Bell Eater's phases play the same for everyone.** In the other
+  players' games the effigy's arms stayed dark and never broke, and the Bell Eater's fight stayed in its first phase
+  with no ending (the Bell Beast never jumped in).
+- **Enemies stand at the same depth for everyone.** Only their place across the screen was shared, so an enemy that
+  steps back into the scenery and forward again stayed where the other players' game first had it: the Cogwork
+  Dancers fought from far in the background, blurred and dark, on everyone's screen but the host's.
+- **What an enemy's move switches on only for the move now switches off for everyone when it ends.** In the other
+  players' games a boss's slash hitbox stayed on after its attack (Lace, Lost Lace, Seth, the Splinter Queen), so an
+  unseen blade could still hit them, the Cogwork Dancers' second roar left its white rays on for the rest of the
+  fight, and a rumble that ends with its move (the Watcher at the Edge digging into the sand) kept shaking their
+  screens for good.
+- **Rebind with three or more players:** a player who walks into a room after a friend went down there now sees
+  their cocoon (and how much time is left) and can free them. A Bind that ends just as a friend's time runs out, or
+  after another player already freed them, gives you back your heal instead of wasting it.
+- Everyone in a game needs this version.
+
+## 0.3.35
+
+- **Invite codes use Silkbound's own matchmaking server.** Until now they went through the official SSMP's server,
+  which its author asked Silkbound to stop using. Nothing changes for you: hosting and joining with a code work as
+  before, with no router settings. Everyone in a game needs 0.3.35 for codes to work.
+- When the host presses Start, the menu no longer flashes "Disconnected from the host" on Host a Game and Join a
+  Game for the few seconds the game takes to load. Nobody was ever disconnected; the menu misread the waiting room
+  closing.
+
+## 0.3.34
+
+- **The game's log starts fresh each time you play.** It used to keep every session, so it grew by megabytes each
+  time and soon got too big to attach to a bug report. Updating with the launcher fixes it on existing installs too.
+- The launcher no longer copies old log folders while installing, which could hold it at 75% for minutes.
+- The launcher and the GitHub page use the Silkbound crest as their icon.
+
+## 0.3.33
+
+- **Enemies a friend kills die on your screen too.** A resting Mossgrub killed by the room's host (the player who
+  got there first) could stay alive on the other player's screen, and touching it hurt. Its first hit, replayed
+  there, stopped the hits after it.
+- **A Mossberry can only be taken once.** When one player took a berry, it stayed on the vine for the other, who
+  could take it again. Now it's gone for everyone, and so is anything else that only checks whether it's been taken
+  when the room loads.
+- The launcher shows each release's patch notes in full (wrapped lines were cut off), and only the releases on
+  GitHub. With the Game Pass copy picked, it says Xbox launches stay vanilla, not Steam ones.
+
+## 0.3.32
+
+- **The launcher updates itself.** When a release brings a new launcher, it downloads it, checks it, and restarts
+  as the new one. Mod updates still take one press of Update.
+- **Silkbound's SSMP has its own plugin id.** It no longer mixes with the official SSMP: with both installed, the
+  official one runs and Silkbound stays off (the BepInEx log says why). SSMP addons from Thunderstore no longer load
+  against Silkbound's copy.
+- The release zip's paths use `/`, so mod managers and other unzip tools read its folders.
+
+## 0.3.31
+
+- **Grab enemies catch your friend too.** Enemies that grab (Gloomsacs' flies, Aqueduct barnacles, Rosary
+  thieves and the rest) only ever caught the host: their grab asks the game's own hero. Now one goes to the player it
+  picks, so it grabs, holds and chews whoever it went for, and comes back once it picks someone else. Everyone sees
+  the grab. Kills, coins and the room's save count once.
+- **More enemies shared.** Gloomflies from their cocoons and the Maestro's Tinies are the same enemies on
+  every screen (each game made its own before), and more enemies move, face and aim at the player they picked.
+- **Enemies look and sound the same for your friend.** A friend's copy of an enemy now shows its flashes,
+  colours, lighting, fades, particles and draw order, and plays its sounds and songs (some were only seen or heard
+  in the host's game).
+
+## 0.3.30
+
+- **Rebind: free a downed friend with your Bind.** A player who runs out of masks with a friend up in
+  the same room is not dead yet: they are bound in their cocoon where they fell (on safe ground after spikes or a pit),
+  and the friend frees them by Binding at it before it fades (12 seconds); a soft ring around the cocoon shows how
+  close to stand, brightening once you are in reach. That Bind costs the friend its silk and time
+  as always, but its healing goes to the downed friend (at least one mask). Once per player per boss fight, or per room
+  visit outside one. No rescue (the window ends, the friend leaves or goes down too) is the death as before: the
+  boss-fight watch, or waking at the bench. The host can turn it off or change the window and the rescues per fight.
+- **The invite code kept private.** The Waiting Room hides the code until Show code is on, and pressing it
+  copies it, so it never shows on a stream; the host's pause menu has it too, for anyone who joins later. It is no
+  longer posted in the chat.
+- **Refights wait for everyone.** A boss someone woke and then left (Grey Warrior, the Coral Drillers, the
+  Skull King) starts its refight as a co-op fight again: it waits for everyone, is scaled for two, and a player who
+  goes down watches.
+
+## 0.3.29
+
+- **Hosting with a controller.** After Host, a controller or the keyboard picks a save slot (before, only a
+  mouse click did) and Back on the slots returns to Host a Game. Backing out of the slots also closes the lobby that
+  Host made, so Host works again instead of saying "Failed to create lobby".
+
+## 0.3.28
+
+- **A multiplayer menu in the game's own style.** Everything after Start Multiplayer is built from the
+  game's own menu screens (its title, ornaments, rows, cursors, sounds and fades, and a controller works as in the
+  game's Options): Multiplayer (your name and dress), Host a Game, Join a Game, Public Games, Join by IP and the
+  Waiting Room, which shows the invite code to read out or copy. The old panel is kept, laid out right at every
+  screen size, in case a game update moves the pieces the menu is made of.
+
+## 0.3.27
+
+- **Coins from the world for everyone.** Rosaries and shell shards from a cache, a deposit or a pot one of
+  you breaks now fly out on every screen in the room, and whoever touches one first gets it (once).
+- **Enemies that come back.** An enemy the game brings back after it falls (the husks in the Conductor's
+  arena) now comes back for every player; before, it returned for the host only, invisible to the others. An enemy a
+  friend has worn down keeps that damage when the host leaves the room (it healed back to full for the friend).
+- **The same world for everyone.** The desert's dust storms and other world rumbles (their screen shake, the
+  heavy wind) come at the same moment for every player; a friend in the wind looks windblown on your screen; an
+  enemy's "Speak" prompt goes away for everyone when its fight starts (Seth); Tormented Trobbio's death (his
+  explosions, his fall and sinking away) plays for every player; Trobbio's stage flares burst in the same places for
+  everyone, and a boss's trail (Tormented Trobbio's tornado pops) comes once, not twice, after it turns at a wall; Lost Lace's arena intro (its silk, her emerge, the title) plays for every player; the Blue Assistant's
+  lifeblood shots and more of the bosses' moving parts show for every player.
+- **Grand Mother Silk together.** Whoever takes her challenge, her intro plays on both screens and the fight
+  starts for both (a friend's challenge used to start nothing for the host). Her needles, spike floors, rubble,
+  silk strands, long hair and background break are the same on every screen, and her spikes hurt every player. Her
+  death plays for both of you, and either player's bind carries it on in both games (the same for the Widow's final
+  bind and the Phantom's parry).
+- **Act 3's last bosses wait for you and are scaled for two.** Lost Lace, Grand Mother Silk, Abyss Mass and
+  the Bell Eater now wait until both of you are in, get the health (and phase points) for two players, and a player
+  who goes down watches until the boss is beaten, as every other boss does. None of them saves a "beaten" flag, so
+  each fight ends at the boss's own end (Lost Lace's last death, Grand Mother Silk's final hit).
+- **Black-threaded enemies the same for everyone.** Which of Act 3's enemies are black-threaded is now
+  the same on every screen (each game picked its own at random, so a friend could face an ordinary enemy that was
+  threaded, with double health, for the host), and one turns when any of you comes near. Their void attacks (Garmond's
+  machine gun among them) show and hit on every screen at the same moment and aim at whoever is nearest; before, a
+  friend never saw the host's enemies use them, and saw attacks of their own that the host never did.
+
+## 0.3.26
+
+- **Boss fixes.** The Coral Drillers: a friend's hits on either driller count, a friend can land the
+  finishing hits, the arena opens for everyone after the win, and their faster second phase comes at the right point
+  for two players. An enemy taken over when the host leaves the room keeps every part you saw (a Dock Worker no
+  longer goes quiet). A friend sees a boss's real health from the start (the Cogwork Dancers showed a friend 110
+  more than the host all fight).
+- **Act 3 together.** Loading into Act 3 no longer drops both players a few seconds after the opening. Each
+  player wakes with their own bind (Cast), as in the game. The First Weaver waits for both of you and is scaled for
+  two; Act 3's bosses were fought in co-op on a test save (Lost Lace, Grand Mother Silk, Pinstress, Bell Eater, Abyss
+  Mass, the Song Knight's second room).
+
+## 0.3.25
+
+- **Playtest fixes.** A hidden area a friend walks into no longer blacks out your screen; a friend's
+  weaver shrine no longer leaves you unable to move; a spool piece, a placed item or a silk heart two players take at
+  once counts once; the inventory no longer pauses the world; enemies no longer turn invisible (still hitting) when
+  one of you leaves the room mid-fight.
+- **See each other.** A friend who takes a hit flashes red, and each player can pick a dress colour (the
+  Dress button on the multiplayer screen) that everyone sees.
+
+## 0.3.24
+
+- **A shared economy.** One wallet for rosaries and shell shards. An enemy's drop shows the same coins on
+  every screen, and a coin one player picks up disappears for everyone and pays once. Quest money is paid once, shops
+  and items are shared, and each player keeps their own crest and equipped tools. A money tool (the thief's charm, the
+  bone necklace) counts for whoever lands the kill. A death puts the wallet into a cocoon every player sees and anyone
+  can break; a second death before it is broken keeps the first's money in it.
+
+## 0.3.23.x (the first changes after Silksong Together 0.3.23)
+
+- **Waiting room.** The host picks the save and waits on the multiplayer menu, with everyone who has joined listed,
+  until they press Start. Then every player's game starts at the same moment. Someone who joins later, or reconnects
+  after a drop, goes straight in.
+- **A new game together.** Starting a new save from the waiting room plays the opening for everyone, together.
+- **Shared cutscenes.** When you are in the same cutscene, a skip by anyone skips it for everyone in it. A cutscene in
+  several parts, like the opening, skips one part per press, as in the game alone.
+- **Safer saves.** A player dropped while waiting is never sent through the game's save-on-quit, and a friend's game
+  never deletes the backups of its own save slots.
